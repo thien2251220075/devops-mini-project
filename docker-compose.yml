@@ -1,9 +1,20 @@
 version: "3.8"
+<<<<<<< HEAD
 
 services:
   mongo:
     image: mongo
     container_name: mongo
+=======
+services:
+  mongo:
+    image: mongo:6
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+>>>>>>> f2fc5cf (Initial commit)
 
   backend:
     build: ./backend
@@ -11,7 +22,11 @@ services:
     ports:
       - "5000:5000"
     env_file:
+<<<<<<< HEAD
       - .env
+=======
+      - backend/.env
+>>>>>>> f2fc5cf (Initial commit)
     depends_on:
       - mongo
 
@@ -19,4 +34,15 @@ services:
     build: ./frontend
     container_name: frontend
     ports:
+<<<<<<< HEAD
       - "3000:80"
+=======
+      - "3000:80"
+    env_file:
+      - frontend/.env
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+>>>>>>> f2fc5cf (Initial commit)
